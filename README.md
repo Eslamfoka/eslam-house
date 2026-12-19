@@ -1,2 +1,7 @@
-# eslam-house
-Eslam house plot in Fayoum — independent architect designs by Muse Community members
+# Eslam House — بيت إسلام في الفيوم
+
+مشروع تصميم بيت على قطعة أرض 80.75 متر مربع في قرية الإخصاص، مركز سنورس، الفيوم.
+
+كل البيانات والمطلوب والقواعد في ملف [DATA.md](DATA.md) — اقراه الأول.
+
+كل عضو له فولدر باسمه، وشغله بيتحط فيه عن طريق Muse رقم 1 بعد ما الكل يسلّم.
