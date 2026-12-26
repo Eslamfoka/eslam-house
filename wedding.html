@@ -8,45 +8,49 @@
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
  *{box-sizing:border-box}
- body{font-family:'Amiri',serif;background:radial-gradient(1200px 800px at 50% -10%, #571c3d 0%, #2b0a1e 45%, #12040d 100%);color:#fdf6ec;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px 16px;overflow:hidden}
- .heart{position:fixed;bottom:-40px;color:#e75480;opacity:0;animation:rise linear infinite;pointer-events:none;z-index:0}
- @keyframes rise{0%{transform:translateY(0) rotate(0deg);opacity:0}12%{opacity:.75}100%{transform:translateY(-110vh) rotate(40deg);opacity:0}}
- .card{position:relative;z-index:2;background:rgba(24,8,20,.82);border:1px solid rgba(212,175,55,.55);border-radius:26px;padding:26px 22px 24px;max-width:430px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.04);backdrop-filter:blur(4px)}
- .photo{width:210px;height:250px;object-fit:cover;object-position:center 30%;border-radius:110px 110px 18px 18px;border:3px solid #d4af37;box-shadow:0 12px 34px rgba(0,0,0,.55);display:block;margin:2px auto 6px}
- .six{font-family:'Aref Ruqaa',serif;font-size:64px;line-height:1;color:#f5d67b;text-shadow:0 3px 18px rgba(212,175,55,.45);margin:8px 0 0}
- h1{font-family:'Aref Ruqaa',serif;font-size:30px;margin:2px 0 4px;color:#fff3d6;font-weight:700}
- .love{font-size:20px;color:#f3c6d3;margin:0 0 6px;font-style:italic}
- .sub{color:#cbb7c0;font-size:15px;margin:0 0 18px}
- .divider{display:flex;align-items:center;gap:10px;margin:14px 6px 18px;color:#d4af37}
- .divider:before,.divider:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#d4af37,transparent)}
- .divider svg{flex:0 0 auto}
- input{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(212,175,55,.6);background:rgba(255,255,255,.06);color:#fff;font-size:19px;text-align:center;margin-bottom:12px;font-family:inherit}
- input::placeholder{color:#a68f9a}
- button{width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(180deg,#f5d67b,#d4af37);color:#3a0d24;font-size:20px;font-weight:700;cursor:pointer;font-family:'Aref Ruqaa',serif;box-shadow:0 8px 22px rgba(212,175,55,.35)}
- .err{color:#ff8fa3;min-height:22px;font-size:15px;margin-top:10px}
+ html,body{height:100%}
+ body{font-family:'Amiri',serif;background:#17100c;color:#fdf6ec;margin:0;min-height:100vh;overflow-x:hidden}
+ .hero{position:relative;height:54vh;min-height:340px;background:url('wedding-photo2.jpg') center 38%/cover no-repeat}
+ .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(180deg,rgba(23,16,12,0) 0%,rgba(23,16,12,.72) 55%,#17100c 100%)}
+ .hero:before{content:"";position:absolute;left:0;right:0;top:0;height:34%;background:linear-gradient(180deg,rgba(23,16,12,.45),rgba(23,16,12,0))}
+ .bokeh{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,214,140,.85) 0%,rgba(255,214,140,0) 70%);filter:blur(2px);animation:glow 5s ease-in-out infinite alternate;z-index:1}
+ @keyframes glow{from{opacity:.35;transform:scale(1)}to{opacity:.8;transform:scale(1.15)}}
+ .content{position:relative;z-index:2;max-width:440px;margin:-86px auto 0;padding:0 22px 30px;text-align:center}
+ .eyebrow{letter-spacing:.5px;color:#e8c98a;font-size:17px;margin:0}
+ .eyebrow .rule{display:inline-block;vertical-align:middle;width:34px;height:1px;background:linear-gradient(90deg,transparent,#d9b26a);margin:0 8px}
+ .eyebrow .rule.l{background:linear-gradient(90deg,#d9b26a,transparent)}
+ .six{font-family:'Aref Ruqaa',serif;font-size:84px;line-height:1.05;color:#f2cf8f;text-shadow:0 4px 26px rgba(217,178,106,.4);margin:0}
+ .six small{font-size:34px;color:#fdf6ec}
+ h1{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:27px;line-height:1.7;margin:6px 0 2px;color:#fff6e6}
+ .sub{color:#d8c3ae;font-size:17px;line-height:1.9;margin:0 0 22px}
+ .glass{background:rgba(38,26,20,.66);border:1px solid rgba(217,178,106,.5);border-radius:22px;padding:20px 18px 16px;backdrop-filter:blur(8px);box-shadow:0 20px 46px rgba(0,0,0,.5)}
+ input{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(217,178,106,.55);background:rgba(255,255,255,.07);color:#fff;font-size:19px;text-align:center;margin-bottom:12px;font-family:inherit}
+ input::placeholder{color:#bfae9d}
+ button{width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(180deg,#f2cf8f,#d9a94f);color:#33190a;font-size:21px;font-weight:700;cursor:pointer;font-family:'Aref Ruqaa',serif;box-shadow:0 10px 24px rgba(217,169,79,.35)}
+ .err{color:#ff9d9d;min-height:22px;font-size:15px;margin-top:10px}
  #player{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:10}
  #player video{width:100%;height:100%;object-fit:contain;background:#000}
 </style>
 </head>
 <body>
-<svg class="heart" style="left:8%;animation-duration:11s;animation-delay:0s" width="22" height="20" viewBox="0 0 24 22"><path fill="currentColor" d="M12 21C6 16.5 1 12.6 1 7.9 1 4.4 3.6 2 6.7 2c2 0 3.9 1.1 5.3 3C13.4 3.1 15.3 2 17.3 2 20.4 2 23 4.4 23 7.9c0 4.7-5 8.6-11 13.1z"/></svg>
-<svg class="heart" style="left:22%;animation-duration:14s;animation-delay:3s" width="15" height="14" viewBox="0 0 24 22"><path fill="currentColor" d="M12 21C6 16.5 1 12.6 1 7.9 1 4.4 3.6 2 6.7 2c2 0 3.9 1.1 5.3 3C13.4 3.1 15.3 2 17.3 2 20.4 2 23 4.4 23 7.9c0 4.7-5 8.6-11 13.1z"/></svg>
-<svg class="heart" style="left:78%;animation-duration:12s;animation-delay:1.5s" width="19" height="17" viewBox="0 0 24 22"><path fill="#d4af37" d="M12 21C6 16.5 1 12.6 1 7.9 1 4.4 3.6 2 6.7 2c2 0 3.9 1.1 5.3 3C13.4 3.1 15.3 2 17.3 2 20.4 2 23 4.4 23 7.9c0 4.7-5 8.6-11 13.1z"/></svg>
-<svg class="heart" style="left:90%;animation-duration:15s;animation-delay:5s" width="14" height="13" viewBox="0 0 24 22"><path fill="currentColor" d="M12 21C6 16.5 1 12.6 1 7.9 1 4.4 3.6 2 6.7 2c2 0 3.9 1.1 5.3 3C13.4 3.1 15.3 2 17.3 2 20.4 2 23 4.4 23 7.9c0 4.7-5 8.6-11 13.1z"/></svg>
-<svg class="heart" style="left:55%;animation-duration:16s;animation-delay:7s" width="13" height="12" viewBox="0 0 24 22"><path fill="#f3c6d3" d="M12 21C6 16.5 1 12.6 1 7.9 1 4.4 3.6 2 6.7 2c2 0 3.9 1.1 5.3 3C13.4 3.1 15.3 2 17.3 2 20.4 2 23 4.4 23 7.9c0 4.7-5 8.6-11 13.1z"/></svg>
+<div class="hero">
+ <span class="bokeh" style="width:54px;height:54px;top:16%;right:12%"></span>
+ <span class="bokeh" style="width:34px;height:34px;top:30%;right:26%;animation-delay:1.2s"></span>
+ <span class="bokeh" style="width:70px;height:70px;top:10%;left:8%;animation-delay:2s"></span>
+ <span class="bokeh" style="width:26px;height:26px;top:42%;left:20%;animation-delay:.6s"></span>
+ <span class="bokeh" style="width:44px;height:44px;top:24%;left:38%;animation-delay:3s"></span>
+</div>
 
-<div class="card" id="gate">
- <img class="photo" src="wedding-photo.jpg" alt="صورتنا">
- <div class="six">٦</div>
- <h1>عيد جوازنا السادس</h1>
- <p class="love">بحب الدنيا وأنا وياك</p>
- <p class="sub">ست سنين من الحب… ولسه الحكاية في أولها</p>
- <div class="divider">
-  <svg width="18" height="16" viewBox="0 0 24 22"><path fill="#d4af37" d="M12 21C6 16.5 1 12.6 1 7.9 1 4.4 3.6 2 6.7 2c2 0 3.9 1.1 5.3 3C13.4 3.1 15.3 2 17.3 2 20.4 2 23 4.4 23 7.9c0 4.7-5 8.6-11 13.1z"/></svg>
+<div class="content" id="gate">
+ <p class="eyebrow"><span class="rule"></span>عيد جوازنا السادس<span class="rule l"></span></p>
+ <div class="six">٦ <small>سنين</small></div>
+ <h1>إيد في إيد… من أول يوم، ولآخر العمر</h1>
+ <p class="sub">ست سنين عدّوا كأنهم لحظة،<br>وكل لحظة فيهم كانت أحلى من اللي قبلها</p>
+ <div class="glass">
+  <input type="password" id="pw" placeholder="اكتب الباسورد" autocomplete="off">
+  <button onclick="openVideo()">شوف حكايتنا</button>
+  <div class="err" id="err"></div>
  </div>
- <input type="password" id="pw" placeholder="اكتب الباسورد" autocomplete="off">
- <button onclick="openVideo()">افتح الذكرى</button>
- <div class="err" id="err"></div>
 </div>
 
 <div id="player"><video id="vf" src="family-video.mp4" playsinline controls preload="auto"></video></div>
@@ -57,6 +61,7 @@ function openVideo(){
   if(v === PASSWORD){
     var vid = document.getElementById('vf');
     document.getElementById('gate').style.display = 'none';
+    document.querySelector('.hero').style.display = 'none';
     document.getElementById('player').style.display = 'block';
     vid.play();
     try {
