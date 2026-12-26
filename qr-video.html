@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فيديو خاص</title>
+<style>
+ body{font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:#0b0e14;color:#f2f4f8;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+ .card{background:#141926;border-radius:20px;padding:28px 22px;max-width:440px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+ h1{font-size:22px;margin:0 0 8px}
+ p{color:#9aa4b2;margin:0 0 20px;font-size:15px}
+ input{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #2a3348;background:#1c2333;color:#fff;font-size:18px;text-align:center;margin-bottom:12px}
+ button{width:100%;padding:14px;border:0;border-radius:12px;background:#ffb300;color:#1a1200;font-size:18px;font-weight:700;cursor:pointer}
+ .err{color:#ff5252;min-height:22px;font-size:14px;margin-top:10px}
+ #player{display:none}
+ .wrap{position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;background:#000}
+ .wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<div class="card" id="gate">
+ <h1>فيديو خاص</h1>
+ <p>اكتب الباسورد عشان الفيديو يفتح</p>
+ <input type="password" id="pw" placeholder="الباسورد" autocomplete="off">
+ <button onclick="openVideo()">افتح الفيديو</button>
+ <div class="err" id="err"></div>
+</div>
+<div class="card" id="player">
+ <h1>الفيديو</h1>
+ <p>دوس بلاي وهيشتغل على طول</p>
+ <div class="wrap"><iframe id="vf" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+</div>
+<script>
+var PASSWORD = "1234";
+var FILE_ID = "13Nie90sfaTXGjQwIzxEGSEU0HwDOZo32";
+function openVideo(){
+  var v = document.getElementById('pw').value.trim();
+  if(v === PASSWORD){
+    document.getElementById('vf').src = "https://drive.google.com/file/d/" + FILE_ID + "/preview";
+    document.getElementById('gate').style.display = 'none';
+    document.getElementById('player').style.display = 'block';
+  } else {
+    document.getElementById('err').textContent = "الباسورد غلط، حاول تاني";
+  }
+}
+document.getElementById('pw').addEventListener('keydown', function(e){ if(e.key === 'Enter') openVideo(); });
+</script>
+</body>
+</html>
